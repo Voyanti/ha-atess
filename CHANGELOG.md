@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.10
+
+### Added
+- Generator (DG) registers, read only. Settings: Generator Enable (holding 17), Generator Power Upper Limit (46), Generator Synchronized State (148, PCS), Generator Not Charge Enable (170) and Generator Charging Power Upper Limit (175). Measurements: Dry Contact State (input 163, PCS), generator current per phase and apparent, active and reactive power (216-221), daily and lifetime energy and run time from the generator (222-227). The bypass cabinet has separate CTs for its grid and generator inputs, and the protocol reports generator power in these registers rather than in Bypass Active Power (19).
+- Bypass source registers: ATS/Bypass Present (input 250), Bypass Source (251: None, Grid or Generator) and Bypass Source Power (252), the power of the source register 251 names.
+- All of these addresses were already inside the polled ranges, so the add-on reads no extra registers.
+
+### Fixed
+- Generator Start SOC and Generator Stop SOC were attached to the wrong registers. Register 66 is the protocol's "SOC Up Limit", at which the PCS stops the generator, and register 67 is "SOC DownLimit", at which it starts it (PCS manual 3.4.3 and 7.2.4). The two names are now swapped.
+
+### Note
+- Existing installs keep both entity ids, but each now shows the other register's value. Anything that wrote either entity by name was writing the opposite setting and needs checking.
+
 ## 0.5.9
 ### Changed
 - BMS Max./Min. Temperature (input register 171) and BMS Max./Min. Cell Voltage (174, 175) now have the `measurement` state class, so Home Assistant keeps long-term statistics for them beyond recorder retention.

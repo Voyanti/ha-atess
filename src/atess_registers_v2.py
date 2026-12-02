@@ -637,6 +637,299 @@ read_params: list[ParamWrapped] = [
         PCS_ONLY,
         False,
     ),
+    # Generator (DG) registers. The bypass cabinet has separate CTs for its load, grid and
+    # generator inputs (CT ratios at holding 210-218), and the protocol reports generator
+    # power in its own registers rather than in Bypass Active Power (19).
+    # --- Holding register 17: Generator enable --- "HPS/PCS/HPSTL"
+    ParamWrapped(
+        "Generator Enable",
+        {
+            "addr": 17 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 1,
+            "unit": "",
+            "register_type": RegisterTypes.HOLDING_REGISTER,
+            "value_template": "{% set s = {'0': 'Disabled', '1': 'Enabled'} %}{{ s[value] if value in s else value }}",
+        },
+        HPS_PCS_HPSTL,
+        False,
+    ),
+    # --- Holding register 46: Generator power upper limit --- "HPS/PCS/HPSTL"
+    ParamWrapped(
+        "Generator Power Upper Limit",
+        {
+            "addr": 46 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 1,
+            "unit": "kW",
+            "device_class": DeviceClass.POWER,
+            "register_type": RegisterTypes.HOLDING_REGISTER,
+        },
+        HPS_PCS_HPSTL,
+        False,
+    ),
+    # --- Holding register 148: Generator synchronized state --- "PCS"
+    ParamWrapped(
+        "Generator Synchronized State",
+        {
+            "addr": 148 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 1,
+            "unit": "",
+            "register_type": RegisterTypes.HOLDING_REGISTER,
+            "value_template": "{% set s = {'0': 'Unsynchronized', '1': 'Synchronized'} %}{{ s[value] if value in s else value }}",
+        },
+        PCS_ONLY,
+        False,
+    ),
+    # --- Holding register 170: Generator not charge enable --- "HPS/PCS"
+    ParamWrapped(
+        "Generator Not Charge Enable",
+        {
+            "addr": 170 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 1,
+            "unit": "",
+            "register_type": RegisterTypes.HOLDING_REGISTER,
+            "value_template": "{% set s = {'0': 'Disabled', '1': 'Enabled'} %}{{ s[value] if value in s else value }}",
+        },
+        HPS_PCS,
+        False,
+    ),
+    # --- Holding register 175: Generator charging power up limit --- "HPS/PCS"
+    ParamWrapped(
+        "Generator Charging Power Upper Limit",
+        {
+            "addr": 175 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 0.1,
+            "unit": "kW",
+            "device_class": DeviceClass.POWER,
+            "register_type": RegisterTypes.HOLDING_REGISTER,
+        },
+        HPS_PCS,
+        False,
+    ),
+    # --- Input register 163: Dry contact state --- "PCS" (non-standard)
+    ParamWrapped(
+        "Dry Contact State",
+        {
+            "addr": 163 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 1,
+            "unit": "",
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "value_template": "{% set s = {'0': 'Off', '1': 'On'} %}{{ s[value] if value in s else value }}",
+        },
+        PCS_ONLY,
+        False,
+    ),
+    # --- Input register 216-218: Generator current U/V/W --- "HPS/PCS"
+    ParamWrapped(
+        "Generator Current U",
+        {
+            "addr": 216 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 0.1,
+            "unit": "A",
+            "device_class": DeviceClass.CURRENT,
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "state_class": "measurement",
+        },
+        HPS_PCS,
+        False,
+    ),
+    ParamWrapped(
+        "Generator Current V",
+        {
+            "addr": 217 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 0.1,
+            "unit": "A",
+            "device_class": DeviceClass.CURRENT,
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "state_class": "measurement",
+        },
+        HPS_PCS,
+        False,
+    ),
+    ParamWrapped(
+        "Generator Current W",
+        {
+            "addr": 218 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 0.1,
+            "unit": "A",
+            "device_class": DeviceClass.CURRENT,
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "state_class": "measurement",
+        },
+        HPS_PCS,
+        False,
+    ),
+    # --- Input register 219-221: Generator apparent/active/reactive power --- "HPS/PCS"
+    ParamWrapped(
+        "Generator Apparent Power",
+        {
+            "addr": 219 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 0.1,
+            "unit": "kVA",
+            "device_class": DeviceClass.APPARENT_POWER,
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "state_class": "measurement",
+        },
+        HPS_PCS,
+        False,
+    ),
+    ParamWrapped(
+        "Generator Active Power",
+        {
+            "addr": 220 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 0.1,
+            "unit": "kW",
+            "device_class": DeviceClass.POWER,
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "state_class": "measurement",
+        },
+        HPS_PCS,
+        False,
+    ),
+    ParamWrapped(
+        "Generator Reactive Power",
+        {
+            "addr": 221 + 1,
+            "count": 1,
+            "dtype": DataType.I16,
+            "multiplier": 0.1,
+            "unit": "kvar",
+            "device_class": DeviceClass.REACTIVE_POWER,
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "state_class": "measurement",
+        },
+        HPS_PCS,
+        False,
+    ),
+    # --- Input register 222: Daily power intake from generator --- "HPS/PCS"
+    ParamWrapped(
+        "Daily Power From Generator",
+        {
+            "addr": 222 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 0.1,
+            "unit": "kWh",
+            "device_class": DeviceClass.ENERGY,
+            "register_type": RegisterTypes.INPUT_REGISTER,
+        },
+        HPS_PCS,
+        False,
+    ),
+    # --- Input register 223: Daily power intake time from generator --- "HPS/PCS"
+    ParamWrapped(
+        "Daily Generator Run Time",
+        {
+            "addr": 223 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 0.1,
+            "unit": "min",
+            "device_class": DeviceClass.DURATION,
+            "register_type": RegisterTypes.INPUT_REGISTER,
+        },
+        HPS_PCS,
+        False,
+    ),
+    # --- Input register 224-225: Total power intake from generator --- "HPS/PCS"
+    ParamWrapped(
+        "Total Power From Generator",
+        {
+            "addr": 224 + 1,
+            "count": 2,
+            "dtype": DataType.U32,
+            "multiplier": 0.1,
+            "unit": "kWh",
+            "device_class": DeviceClass.ENERGY,
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "state_class": "total",
+        },
+        HPS_PCS,
+        False,
+    ),
+    # --- Input register 226-227: Total power intake time from generator --- "HPS/PCS"
+    ParamWrapped(
+        "Total Generator Run Time",
+        {
+            "addr": 226 + 1,
+            "count": 2,
+            "dtype": DataType.U32,
+            "multiplier": 0.1,
+            "unit": "h",
+            "device_class": DeviceClass.DURATION,
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "state_class": "total",
+        },
+        HPS_PCS,
+        False,
+    ),
+    # --- Input register 250: ATS/Bypass --- "HPS/PCS"
+    ParamWrapped(
+        "ATS/Bypass Present",
+        {
+            "addr": 250 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 1,
+            "unit": "",
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "value_template": "{% set s = {'0': 'No', '1': 'Yes'} %}{{ s[value] if value in s else value }}",
+        },
+        HPS_PCS,
+        False,
+    ),
+    # --- Input register 251: DG grid select --- "HPS/PCS"
+    ParamWrapped(
+        "Bypass Source",
+        {
+            "addr": 251 + 1,
+            "count": 1,
+            "dtype": DataType.U16,
+            "multiplier": 1,
+            "unit": "",
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "value_template": "{% set s = {'0': 'None', '1': 'Grid', '2': 'Generator'} %}{{ s[value] if value in s else value }}",
+        },
+        HPS_PCS,
+        False,
+    ),
+    # --- Input register 252: DG/grid power, the source named by register 251 --- "HPS/PCS"
+    ParamWrapped(
+        "Bypass Source Power",
+        {
+            "addr": 252 + 1,
+            "count": 1,
+            "dtype": DataType.I16,
+            "multiplier": 0.1,
+            "unit": "kW",
+            "device_class": DeviceClass.POWER,
+            "register_type": RegisterTypes.INPUT_REGISTER,
+            "state_class": "measurement",
+        },
+        HPS_PCS,
+        False,
+    ),
     # --- Input register 35: Transformer temperature --- "HPS/PCS"
     ParamWrapped(
         "Transformer temperature",
@@ -2180,9 +2473,10 @@ write_params: list[ParamWrapped] = [
         None,
         True,
     ),
-    # --- Holding register 66: SOC Up Limit (Generator start SOC) --- "All mode"
+    # --- Holding register 66: SOC Up Limit --- "All mode"
+    # The PCS stops the generator once SOC rises above this (PCS manual 3.4.3, 7.2.4).
     ParamWrapped(
-        "Generator Start SOC",
+        "Generator Stop SOC",
         WriteParameter(
             addr=66 + 1,
             count=1,
@@ -2214,9 +2508,10 @@ write_params: list[ParamWrapped] = [
         HPS_PCS,
         True,
     ),
-    # --- Holding register 67: SOC DownLimit (Generator stop SOC) --- "All mode"
+    # --- Holding register 67: SOC DownLimit --- "All mode"
+    # The PCS starts the generator once SOC falls below this (PCS manual 3.4.3, 7.2.4).
     ParamWrapped(
-        "Generator Stop SOC",
+        "Generator Start SOC",
         WriteParameter(
             addr=67 + 1,
             count=1,

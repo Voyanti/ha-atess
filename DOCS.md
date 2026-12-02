@@ -130,12 +130,14 @@ All addresses are 0-indexed. Group indicates which device types the register app
 | Bypass Cabinet Enable | 13 | U16 | 1 | 1 | | | | Writable (All) | |
 | BMS Communication Enable | 14 | U16 | 1 | 1 | | | | Writable (All) | |
 | Anti Reflux Enable | 16 | U16 | 1 | 1 | | | | Writable (All) | |
+| Generator Enable | 17 | U16 | 1 | 1 | | | | HPS/PCS/HPSTL | Read only |
 | Reactive Power Regulation Enable | 11 | U16 | 1 | 1 | | | | Writable (HPS/PCS/HPSTL) | Gates registers 250-267 |
 | Mode selection | 26 | U16 | 1 | 1 | | | | Writable (All) | |
 | PV Power Setting | 33 | U16 | 1 | 1 | kW | 0 | 500 | Writable (All) | Illegal Address Exception on AtessPCS when 10 off , 12, on |
 | Device Type Code | 43 | U16 | 1 | 1 | | | | All | |
 | Grid Power Compensation | 44 | U16 | 1 | 0.1 | kW | 0 | 100 | Writable (All) | |
 | Discharge Cutoff SOC | 47 | U16 | 1 | 1 | % | 0 | 100 | Writable (All) | |
+| Generator Power Upper Limit | 46 | U16 | 1 | 1 | kW | | | HPS/PCS/HPSTL | Read only |
 | Output Power Limit | 58 | U16 | 1 | 1 | % | 0 | 120 | Writable (All) | Sets PV generated on PBD. PCS working not confirmed. |
 | Output Power Setting | 59 | U16 | 1 | 1 | kW | 0 | 500 | Writable (All) | |
 | CP Nominal Power | 118 | U16 | 1 | 1 | kW | 0 | 1000 | Writable (All) | |
@@ -144,12 +146,13 @@ All addresses are 0-indexed. Group indicates which device types the register app
 | Min MPPT Voltage | 62 | U16 | 1 | 0.1 | V | 300 | 1500 | Writable (PBD) | |
 | PV Start Power | 63 | U16 | 1 | 0.1 | kW | 0 | 500 | Writable (PBD) | |
 | Grid Power UP Limit | 65 | U16 | 1 | 1 | kW | 0 | 500 | Writable (All) | |
-| Generator Start SOC | 66 | U16 | 1 | 1 | % | 0 | 100 | Writable (All) | |
-| Generator Stop SOC | 67 | U16 | 1 | 1 | % | 0 | 100 | Writable (All) | |
+| Generator Stop SOC | 66 | U16 | 1 | 1 | % | 0 | 100 | Writable (All) | "SOC Up Limit". The generator stops once SOC rises above it |
+| Generator Start SOC | 67 | U16 | 1 | 1 | % | 0 | 100 | Writable (All) | "SOC DownLimit". The generator starts once SOC falls below it |
 | Frequency Shift Enable | 79 | U16 | 1 | 1 | | | | PCS | |
 | PV Voltage | 80 | U16 | 1 | 0.1 | V | | | All | |
 | PV Current | 83 | U16 | 1 | 0.1 | A | | | All | |
 | Battery Charging Saturation | 150 | U16 | 1 | 1 | | 0 | 10 | Writable (All) | |
+| Generator Synchronized State | 148 | U16 | 1 | 1 | | | | PCS | Read only |
 | Battery Group Number | 151 | U16 | 1 | 1 | | 0 | 100 | Writable (All) ||
 | Battery Unit Number | 152 | U16 | 1 | 1 | | 0 | 50000 | Writable (All) | |
 | Battery Capacity | 153 | U16 | 1 | 1 | Ah | 0 | 50000 | Writable (All) |  |
@@ -169,6 +172,8 @@ All addresses are 0-indexed. Group indicates which device types the register app
 | Discharge Recover SOC | 177 | U16 | 1 | 1 | % | 0 | 100 | Writable (HPS/PCS) | |
 | Charge Cutoff SOC | 178 | U16 | 1 | 1 | % | 0 | 100 | PCS / Writable (All) | |
 | Grid Charge SOC Enable | 179 | U16 | 1 | 1 | | 0 | 1 | Writable (HPS) | |
+| Generator Not Charge Enable | 170 | U16 | 1 | 1 | | | | HPS/PCS | Read only |
+| Generator Charging Power Upper Limit | 175 | U16 | 1 | 0.1 | kW | | | HPS/PCS | Read only |
 | Serial Number | 180 | UTF8 | 5 | 1 | | | | All | |
 | Max Grid Charge Power | 225 | U16 | 1 | 0.1 | kW | 0 | 150 | Writable (All) | |
 | Forced Charge Enable | 229 | U16 | 1 | 1 | | | | Writable (All) | |
@@ -279,6 +284,7 @@ Sourced from the ATESS Modbus RTU V3.22 protocol (section 3 / 5, register block 
 | Output Current V | 136 | I16 | 1 | 0.1 | A | PCS |
 | Output Current W | 137 | I16 | 1 | 0.1 | A | PCS |
 | System battery current | 162 | I16 | 1 | 0.1 | A | PCS |
+| Dry Contact State | 163 | U16 | 1 | 1 | | PCS | Generator start contact. Marked non-standard in the protocol |
 | BMS Total Voltage | 164 | I16 | 1 | 0.1 | V | PCS |
 | BMS Total Current | 165 | I16 | 1 | 0.1 | A | PCS |
 | BMS Max V Group Nr | 168 | U8H | 1 | 1 | | PCS |
@@ -316,8 +322,21 @@ Sourced from the ATESS Modbus RTU V3.22 protocol (section 3 / 5, register block 
 | PBD Fault Alarm 6 | 212 | U16 | 1 | 1 | | PBD |
 | PBD Running State Bitwise | 213 | U16 | 1 | 1 | | PBD |
 | PBD Operation Mode | 215 | U16 | 1 | 1 | | PBD |
+| Generator Current U | 216 | U16 | 1 | 0.1 | A | HPS/PCS |
+| Generator Current V | 217 | U16 | 1 | 0.1 | A | HPS/PCS |
+| Generator Current W | 218 | U16 | 1 | 0.1 | A | HPS/PCS |
+| Generator Apparent Power | 219 | U16 | 1 | 0.1 | kVA | HPS/PCS |
+| Generator Active Power | 220 | U16 | 1 | 0.1 | kW | HPS/PCS |
+| Generator Reactive Power | 221 | I16 | 1 | 0.1 | kvar | HPS/PCS |
+| Daily Power From Generator | 222 | U16 | 1 | 0.1 | kWh | HPS/PCS |
+| Daily Generator Run Time | 223 | U16 | 1 | 0.1 | min | HPS/PCS |
+| Total Power From Generator | 224 | U32 | 2 | 0.1 | kWh | HPS/PCS |
+| Total Generator Run Time | 226 | U32 | 2 | 0.1 | h | HPS/PCS |
 | System battery power | 228 | I16 | 1 | 0.1 | kW | PCS |
 | CP Power Limit | 229 | I16 | 1 | 0.1 | kW | PCS |
+| ATS/Bypass Present | 250 | U16 | 1 | 1 | | HPS/PCS | No / Yes |
+| Bypass Source | 251 | U16 | 1 | 1 | | HPS/PCS | None / Grid / Generator |
+| Bypass Source Power | 252 | I16 | 1 | 0.1 | kW | HPS/PCS | Power of the source named by register 251 |
 | Hardware Version | 270 | UTF8 | 10 | 1 | | All |
 
 
