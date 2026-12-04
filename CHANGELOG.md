@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.11
+
+### Added
+- CT ratio settings for the bypass cabinet, read only: Load CT Ratio U/V/W (holding 210-212), Grid CT Ratio U/V/W (213-215) and Generator CT Ratio U/V/W (216-218), PCS only. The protocol calls them "CT ratio of meter" with a unit of 0.0001 A but doesn't say how the value maps to a CT's rating, so the raw value is published. The addresses were already inside the polled range.
+
 ## 0.5.10
 
 ### Added

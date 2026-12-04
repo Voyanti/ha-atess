@@ -174,6 +174,15 @@ All addresses are 0-indexed. Group indicates which device types the register app
 | Grid Charge SOC Enable | 179 | U16 | 1 | 1 | | 0 | 1 | Writable (HPS) | |
 | Generator Not Charge Enable | 170 | U16 | 1 | 1 | | | | HPS/PCS | Read only |
 | Generator Charging Power Upper Limit | 175 | U16 | 1 | 0.1 | kW | | | HPS/PCS | Read only |
+| Load CT Ratio U | 210 | U16 | 1 | 1 | | | | PCS | Read only. "CT ratio of meter", raw value; the protocol's unit is 0.0001 A |
+| Load CT Ratio V | 211 | U16 | 1 | 1 | | | | PCS | Read only. "CT ratio of meter", raw value; the protocol's unit is 0.0001 A |
+| Load CT Ratio W | 212 | U16 | 1 | 1 | | | | PCS | Read only. "CT ratio of meter", raw value; the protocol's unit is 0.0001 A |
+| Grid CT Ratio U | 213 | U16 | 1 | 1 | | | | PCS | Read only. "CT ratio of meter", raw value; the protocol's unit is 0.0001 A |
+| Grid CT Ratio V | 214 | U16 | 1 | 1 | | | | PCS | Read only. "CT ratio of meter", raw value; the protocol's unit is 0.0001 A |
+| Grid CT Ratio W | 215 | U16 | 1 | 1 | | | | PCS | Read only. "CT ratio of meter", raw value; the protocol's unit is 0.0001 A |
+| Generator CT Ratio U | 216 | U16 | 1 | 1 | | | | PCS | Read only. "CT ratio of meter", raw value; the protocol's unit is 0.0001 A |
+| Generator CT Ratio V | 217 | U16 | 1 | 1 | | | | PCS | Read only. "CT ratio of meter", raw value; the protocol's unit is 0.0001 A |
+| Generator CT Ratio W | 218 | U16 | 1 | 1 | | | | PCS | Read only. "CT ratio of meter", raw value; the protocol's unit is 0.0001 A |
 | Serial Number | 180 | UTF8 | 5 | 1 | | | | All | |
 | Max Grid Charge Power | 225 | U16 | 1 | 0.1 | kW | 0 | 150 | Writable (All) | |
 | Forced Charge Enable | 229 | U16 | 1 | 1 | | | | Writable (All) | |

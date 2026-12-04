@@ -715,6 +715,27 @@ read_params: list[ParamWrapped] = [
         HPS_PCS,
         False,
     ),
+    # --- Holding register 210-218: CT ratio of meter --- "PCS"
+    # One setting per phase for the bypass cabinet's load, grid and generator CTs. The
+    # protocol gives the unit as 0.0001 A without saying how it maps to a CT's rating, so
+    # the raw value is published.
+    *[
+        ParamWrapped(
+            f"{ct_set} CT Ratio {phase}",
+            {
+                "addr": addr + 1,
+                "count": 1,
+                "dtype": DataType.U16,
+                "multiplier": 1,
+                "unit": "",
+                "register_type": RegisterTypes.HOLDING_REGISTER,
+            },
+            PCS_ONLY,
+            False,
+        )
+        for first_addr, ct_set in ((210, "Load"), (213, "Grid"), (216, "Generator"))
+        for addr, phase in zip(range(first_addr, first_addr + 3), "UVW")
+    ],
     # --- Input register 163: Dry contact state --- "PCS" (non-standard)
     ParamWrapped(
         "Dry Contact State",
